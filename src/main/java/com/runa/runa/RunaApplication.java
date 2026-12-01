@@ -19,9 +19,10 @@ public class RunaApplication {
     CommandLineRunner testConnection(DataSource dataSource) {
         return args -> {
             try (Connection conn = dataSource.getConnection()) {
-                System.out.println("Conexion a SQL Server exitosa");
+                String dbProduct = conn.getMetaData().getDatabaseProductName();
+                System.out.println("Conexion exitosa a BD: " + dbProduct);
             } catch (Exception e) {
-                System.out.println("ERROR conectando a SQL Server");
+                System.out.println("ERROR conectando a la BD");
                 e.printStackTrace();
             }
         };

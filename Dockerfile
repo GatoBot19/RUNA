@@ -7,6 +7,8 @@ RUN mvn package -DskipTests -q
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
+# Fuentes requeridas por Apache POI (autoSizeColumn) al generar Excel en Linux Alpine
+RUN apk add --no-cache fontconfig ttf-dejavu
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Djava.awt.headless=true", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]

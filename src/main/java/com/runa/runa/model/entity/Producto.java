@@ -25,8 +25,7 @@ public class Producto {
     @Column(name = "nombre", nullable = false, length = 150)
     private String nombre;
 
-    @Lob
-    @Column(name = "descripcion")
+    @Column(name = "descripcion", columnDefinition = "TEXT")
     private String descripcion;
 
     @Column(name = "precio", nullable = false, precision = 10, scale = 2)

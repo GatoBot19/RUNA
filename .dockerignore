@@ -1,0 +1,6 @@
+frontend/
+target/
+.git/
+.vscode/
+.idea/
+*.log

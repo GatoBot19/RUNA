@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ResponseDTO, UsuarioDTO, UsuarioRequest } from '../models/api.models';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioService {
-  private apiUrl = 'http://localhost:8080/api/usuarios';
-  private authUrl = 'http://localhost:8080/api/auth';
+  private apiUrl = `${environment.apiUrl}/usuarios`;
+  private authUrl = `${environment.apiUrl}/auth`;
 
   constructor(private http: HttpClient) {}
 
